@@ -1,6 +1,6 @@
 # Capítulos — Kotlin One
 
-Uma pasta por capítulo, com os arquivos **inteiros** daquele ponto do
+Uma pasta por capítulo, com os arquivos daquele ponto do
 livro. O texto mostra muitos arquivos em pedaços; aqui eles compilam.
 
 Dentro do contêiner do livro (veja o README da raiz):
