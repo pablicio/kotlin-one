@@ -1,0 +1,5 @@
+Compilar com Kotlin da linha 2.4.
+Conferir: kotlinc -version deve conter 2.4.
+Java: o que o kotlinc encontrar, 17 ou mais novo.
+Não rodar o consorcio.jar.
+Testes: TesteFrase, TesteLeitura, TesteCarta.

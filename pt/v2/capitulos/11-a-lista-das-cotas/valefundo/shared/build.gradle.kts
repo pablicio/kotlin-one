@@ -1,0 +1,50 @@
+plugins {
+    alias(libs.plugins.kotlinMultiplatform)
+    alias(libs.plugins.androidKmpLibrary)
+    alias(libs.plugins.kotlinCompose)
+    alias(libs.plugins.compose)
+}
+
+kotlin {
+    android {
+        namespace = "br.com.valefundo.shared"
+        compileSdk = 37
+        minSdk = 26
+        withHostTest {}
+        androidResources {
+            enable = true
+        }
+    }
+    jvm("desktop")
+    iosArm64()
+    iosSimulatorArm64()
+
+    sourceSets {
+        commonMain.dependencies {
+            implementation(libs.compose.runtime)
+            implementation(libs.compose.foundation)
+            implementation(libs.compose.material3)
+            implementation(libs.compose.ui)
+            implementation(libs.compose.resources)
+        }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libs.coroutines.test)
+        }
+        getByName("desktopMain").dependencies {
+            implementation(compose.desktop.currentOs)
+        }
+    }
+}
+
+compose.resources {
+    packageOfResClass = "valefundo.recursos"
+}
+
+compose.desktop {
+    application {
+        mainClass = providers
+            .gradleProperty("principal")
+            .getOrElse("valefundo.MainKt")
+    }
+}

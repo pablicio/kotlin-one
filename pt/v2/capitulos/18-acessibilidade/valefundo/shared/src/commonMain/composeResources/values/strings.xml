@@ -1,0 +1,13 @@
+<resources>
+    <string name="aba_cotas">Cotas</string>
+    <string name="aba_conferencia">Conferência</string>
+    <string name="aba_resumo">Resumo</string>
+    <plurals name="lidas">
+        <item quantity="one">%1$d lida</item>
+        <item quantity="other">%1$d lidas</item>
+    </plurals>
+    <plurals name="recusadas">
+        <item quantity="one">%1$d recusada</item>
+        <item quantity="other">%1$d recusadas</item>
+    </plurals>
+</resources>
