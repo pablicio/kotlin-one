@@ -1,4 +1,4 @@
-# Kotlin One — Volume 2 · Do dia 15 às lojas
+# Kotlin One · volume 2
 
 <p align="center">
   <a href="../../README.md"><img src="https://img.shields.io/badge/PT-Português-009739?style=for-the-badge" alt="Português"></a>
@@ -6,53 +6,34 @@
   <a href="../../en/README.md"><img src="https://img.shields.io/badge/EN-English-6b7280?style=for-the-badge" alt="English"></a>
 </p>
 
-
 <p align="center">
-  <a href="https://www.pensarbem.com.br/kotlin-one-v2">
-    <img src="https://pensarbem.b-cdn.net/public/livros/kotlin-one-v2.jpg" alt="Capa do livro Kotlin One Volume 2 · Do dia 15 às lojas, Editora Pensar Bem" width="260">
-  </a>
+  [![Prévia e compra](https://img.shields.io/badge/Pensar_Bem-prévia_e_compra-009739?style=for-the-badge)](https://www.pensarbem.com.br/kotlin-one)
+  [![Amazon](https://img.shields.io/badge/Amazon-comprar-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0HSLGY4F5)
 </p>
 
+Compose Multiplatform, o app Vale Fundo, o caminho até as lojas.
 
-<p align="center">
-  [![Prévia e compra](https://img.shields.io/badge/Pensar_Bem-prévia_e_compra-009739?style=for-the-badge)](https://www.pensarbem.com.br/kotlin-one-v2)
-</p>
-
-Código-fonte oficial para acompanhar o livro **Kotlin One: Volume 2 · Do dia 15 às lojas**. Exemplos por capítulo, ambiente Docker e o projeto que o livro constrói. O e-book (PDF/EPUB) fica em [https://www.pensarbem.com.br/kotlin-one-v2](https://www.pensarbem.com.br/kotlin-one-v2).
-
-Depois da assembleia de 15 de setembro, a carta que distingue saldo nulo de saldo zero sai do papel e vai para o celular. Kotlin Multiplatform e Compose Multiplatform, tela a tela, com prints reais: o app Vale Fundo no Android e no iPhone, as regras escritas uma vez, e a publicação no Google Play e na App Store, passo a passo.
-
-## Como executar
-
-Abra esta pasta no terminal. Com o Docker instalado e aberto:
-
-```bash
-docker build -t valefundo-bancada .
-sh bancada.sh
+```mermaid
+flowchart LR
+  V1[Kotlin do volume 1] --> CMP[Compose Multiplatform]
+  CMP --> APP[Vale Fundo]
+  APP --> LOJAS[Lojas]
 ```
 
-No PowerShell o volume é `"${PWD}:/projeto"`.
 
-Cada capítulo do livro tem uma pasta em `capitulos/` (ou o equivalente deste volume). Entre na pasta do capítulo que está lendo e rode o arquivo. O primeiro é:
+## Como acompanhar o livro
 
-`capitulos/`
+O e-book ensina; esta pasta deixa o programa rodando. Entre em `.`, construa a imagem e abra um terminal nela. Cada capítulo do livro tem uma pasta de exemplos — a versão do arquivo **naquele ponto da história**, não a versão final.
 
-## O que tem neste volume
+```bash
+cd .
+docker build -t livro .
+docker run --rm -it -v "${PWD}:/projeto" livro bash
+```
 
-- `capitulos/` — um arquivo por exemplo, na ordem do livro
-- `Dockerfile` — versões fixadas para repetir a saída da página
-- projeto final, quando o volume fecha um sistema (`projeto-final/`, `projeto/` ou equivalente)
+No PowerShell o volume é `"${PWD}:/projeto"`. O projeto final, quando existe, é o sistema inteiro no estado do último capítulo — útil para ver o desenho completo depois de ter construído as peças.
 
+## Com quem este livro conversa
 
-
-Se um arquivo aparece em mais de um capítulo, a pasta de cada capítulo guarda a versão daquele ponto do livro.
-
-## Comprar o livro
-
-- Página e prévia: [https://www.pensarbem.com.br/kotlin-one-v2](https://www.pensarbem.com.br/kotlin-one-v2)
-- Catálogo de tecnologia: [https://www.pensarbem.com.br/tecnologia](https://www.pensarbem.com.br/tecnologia)
-
-
-Série completa: [README da série](../../README.md).
-
-Fonte: Editora Pensar Bem · https://www.pensarbem.com.br
+- **[Volume 1](../v1/)** — a linguagem que este app assume
+- **[Dart One](../../../dart-one/)** — o outro caminho mobile da coleção
